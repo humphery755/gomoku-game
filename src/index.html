@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>五子棋游戏 - Gomoku Game</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>五子棋游戏</h1>
+
+    <!-- 游戏状态显示 -->
+    <div class="game-info">
+      <div id="status" class="status">当前回合：黑棋</div>
+      <div id="move-count" class="move-count">已下步数：0</div>
+    </div>
+
+    <!-- 棋盘 -->
+    <div id="board" class="board"></div>
+
+    <!-- 控制按钮 -->
+    <div class="controls">
+      <button id="undo-btn" class="btn btn-secondary">悔棋</button>
+      <button id="reset-btn" class="btn btn-primary">重新开始</button>
+    </div>
+
+    <!-- 游戏说明 -->
+    <div class="instructions">
+      <h3>游戏规则：</h3>
+      <ul>
+        <li>黑棋先手，轮流落子</li>
+        <li>先连成五子者获胜</li>
+        <li>横、竖、斜均可</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 引入编译后的JavaScript -->
+  <script type="module" src="main.js"></script>
+</body>
+</html>

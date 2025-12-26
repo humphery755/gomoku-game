@@ -1,0 +1,238 @@
+/* 全局样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* 主容器 */
+.container {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  max-width: 700px;
+}
+
+/* 标题 */
+h1 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 2em;
+}
+
+/* 游戏信息区域 */
+.game-info {
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* 状态显示 */
+.status {
+  flex: 1;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #667eea;
+  padding: 10px;
+  background: #f0f0f0;
+  border-radius: 10px;
+}
+
+/* 步数显示 */
+.move-count {
+  flex: 1;
+  font-size: 1.1em;
+  font-weight: bold;
+  color: #764ba2;
+  padding: 10px;
+  background: #f0f0f0;
+  border-radius: 10px;
+}
+
+/* 棋盘容器 */
+.board {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 2px;
+  background: #b8860b;
+  padding: 10px;
+  border-radius: 10px;
+  margin: 0 auto 20px;
+  max-width: 600px;
+  aspect-ratio: 1;
+}
+
+/* 棋盘格子 */
+.cell {
+  aspect-ratio: 1;
+  background: #daa520;
+  border: 1px solid #8b6914;
+  cursor: pointer;
+  border-radius: 2px;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.cell:hover {
+  background: #f0e68c;
+}
+
+/* 黑棋 */
+.cell.black {
+  cursor: not-allowed;
+}
+
+.cell.black::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(circle, #2c3e50 0%, #000 100%);
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+/* 白棋 */
+.cell.white {
+  cursor: not-allowed;
+}
+
+.cell.white::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(circle, #fff 0%, #e0e0e0 100%);
+  border-radius: 50%;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* 控制按钮 */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1.1em;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s;
+  min-width: 120px;
+}
+
+/* 主按钮（重新开始） */
+.btn-primary {
+  background: #667eea;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+/* 次要按钮（悔棋） */
+.btn-secondary {
+  background: #95a5a6;
+  box-shadow: 0 4px 15px rgba(149, 165, 166, 0.4);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #7f8c8d;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(149, 165, 166, 0.6);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* 禁用状态 */
+.btn:disabled {
+  background: #ddd;
+  color: #999;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 游戏说明 */
+.instructions {
+  text-align: left;
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.instructions h3 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.instructions ul {
+  list-style-position: inside;
+  color: #666;
+}
+
+.instructions li {
+  margin: 5px 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.5em;
+  }
+
+  .game-info {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .status, .move-count {
+    font-size: 1em;
+  }
+
+  .board {
+    gap: 1px;
+  }
+
+  .controls {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
