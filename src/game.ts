@@ -131,7 +131,7 @@ export class GomokuGame {
    * @param col 列坐标
    */
   private checkWin(row: number, col: number): boolean {
-    const { player } = { player: this.board[row][col] };
+    const player = this.board[row][col];
 
     // 四个方向：横、竖、主对角线、副对角线
     const directions = [
